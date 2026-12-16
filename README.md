@@ -8,6 +8,8 @@ phone and no computer once it is built.
 
 ![Twelve more pages: lead, snare, sample, tape, chord, perc, send, FX, arpeggio, tempo, perform and project](docs/images/screens.png)
 
+<a href="https://buymeacoffee.com/delorfindel"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" height="44"></a>
+
 ## Can I build it?
 
 If you can solder eight wires, yes.
