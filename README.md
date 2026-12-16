@@ -13,7 +13,7 @@ phone and no computer once it is built.
 If you can solder eight wires, yes.
 
 - **No programming.** The firmware is ready to download and installs from a web page.
-- **Nothing changes on your OP-Z.** It keeps its stock firmware, and the simplest version never opens or touches it.
+- **Nothing changes on your OP-Z.** It keeps its stock firmware, and the recommended version only needs a cable.
 
 ![How it works: the OP-Z sends its state over Bluetooth to a small board, which draws it on the screen](docs/images/overview.png)
 
@@ -29,7 +29,7 @@ screens still need testing ([detailed status](docs/PROGRESS.md)).
 | **Board** | [Seeed Studio XIAO ESP32-C6](https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/). Buy it without pins soldered on if you want a thin build |
 | **Screen** | A 1.9" IPS screen on a blue board, **ST7789**, 170 × 320, with 8 pins named `GND VCC SCL SDA RES DC CS BLK`. Many shops sell it; it is the same as the [LCDWIKI MSP1901](https://www.lcdwiki.com/1.9inch_IPS_Module) |
 | **USB-C cable** | A data cable, not a charge-only one |
-| **Power** | A phone charger or a power bank to start with. [Other choices](#step-4-choose-how-to-power-it) come later |
+| **Power** | A USB-C to USB-C cable to the OP-Z. There are [other choices](#step-4-choose-how-to-power-it) |
 | **And** | 8 short wires and a soldering iron with a fine tip |
 
 Take the **C6**: the ready-made files only work on this board.
@@ -84,14 +84,14 @@ The companion remembers your OP-Z and looks for it each time it starts.
 
 ## Step 4: choose how to power it
 
-Start with **version B**, a charger or a power bank. Go further when everything works.
+**Version A is the recommended one**: a single USB-C cable to the OP-Z, with nothing more to solder.
 
 ![Four ways to power the companion](docs/images/power.png)
 
 | Version | Power comes from | Good for | Status |
 |---|---|---|---|
-| [A. One cable to the OP-Z](#a-one-cable-to-the-op-z) | The OP-Z, over USB-C | One cable, no battery | Works, limited to 100 mA |
-| [**B. Charger or power bank**](#b-charger-or-power-bank) | Any USB-C power | **Your first build** | Works |
+| [**A. One cable to the OP-Z**](#a-one-cable-to-the-op-z-recommended) | The OP-Z, over USB-C | **Most builds**: one cable, no battery | Works, recommended |
+| [B. Charger or power bank](#b-charger-or-power-bank) | Any USB-C power | Saving the OP-Z battery | Works |
 | [C. Its own battery](#c-its-own-battery) | A 3.7 V LiPo | Wireless use | Not tested |
 | [D. Inside the OP-Z bay](#d-inside-the-op-z-bay) | The OP-Z battery, through the module contacts | A built-in look | Works, for experienced makers |
 
@@ -102,7 +102,7 @@ installs the firmware.
 > **Use one power source at a time.** Never plug USB into the XIAO while its battery pads are connected to the OP-Z.
 > The XIAO has its own battery charger, which would push current into the OP-Z and its battery.
 
-### A. One cable to the OP-Z
+### A. One cable to the OP-Z (recommended)
 
 Connect the XIAO to the OP-Z with a USB-C to USB-C cable.
 
@@ -133,7 +133,7 @@ The OP-Z has a small bay for expansion modules, with gold contacts. Some of them
 feed the companion.
 
 > [!CAUTION]
-> **You modify your OP-Z at your own risk.** A short circuit on a lithium battery can start a fire. Build version B
+> **You modify your OP-Z at your own risk.** A short circuit on a lithium battery can start a fire. Build version A
 > first, and skip this one if you are not used to fine soldering.
 
 ![Bay wiring: contact 8 through a switch to BAT+, contact 6 to BAT−, contact 9 joined to contact 5](docs/images/bay.png)
