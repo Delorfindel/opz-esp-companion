@@ -1,0 +1,15 @@
+/build/
+/build-*/
+/firmware/build/
+/firmware/managed_components/
+/firmware/sdkconfig
+/firmware/sdkconfig.old
+/firmware/dependencies.lock.bak
+/.toolchain/
+/references/
+/out/
+.DS_Store
+__pycache__/
+/firmware/build-c6/
+/firmware/sdkconfig.c6
+/firmware/sdkconfig.c6.old

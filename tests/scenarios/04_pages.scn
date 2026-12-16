@@ -1,0 +1,17 @@
+# name: parameter pages
+# description: $06 byte 0 bits 6-7 select the page 0-3; SHIFT is bit 5 of byte 1.
+at 0 link up
+at 12 page 1
+expect page 1
+expect ui page 1
+at 13 page 2
+expect page 2
+at 14 page 3
+expect page 3
+at 15 shift on
+expect shift on
+expect page 3
+at 16 shift off
+at 16.5 page 0
+expect shift off
+expect page 0

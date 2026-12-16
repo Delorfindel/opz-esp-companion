@@ -1,0 +1,17 @@
+# name: mute changes
+# description: mutes are two bits per track in the active mute group, written with $02 type 0.
+at 0 link up
+at 12 mute kick mute
+at 12.5 mute snare audio
+expect mute kick mute
+expect mute snare audio
+expect mute sample audio
+at 13 mute kick off
+at 13.1 mute sample off
+at 13.2 mute lead mute
+at 14 expect mute kick off
+expect mute sample off
+expect mute lead mute
+expect mute tape mute
+expect bank match
+expect stat editsApplied >= 5

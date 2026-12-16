@@ -1,0 +1,35 @@
+# name: malformed packets and frames
+# description: truncated SysEx, wrong manufacturer, high bit inside a frame, wrong payload sizes, junk BLE packets.
+at 0 link up
+at 12 expect phase Connected
+at 12.1 raw f0 00 20 76 01 03 f7
+at 12.2 raw f0 00 20 76 01 05 00 f7
+at 12.3 raw f0 00 21 76 01 03 00 02 f7
+at 12.4 raw f0 00 20 76 01 06 00 00 00 00 f7
+at 12.5 raw f0 00 20 76 01 0e 00 00 00 f7
+at 12.6 raw f0 00 20 76 01 12 00 f7
+at 12.7 raw f0 00 20 76 01 02 00 f7
+at 12.8 raw f0 00 20 76 01 07 00 f7
+at 12.9 raw f0 00 20 76 01 0c 00 01 02 f7
+at 13.0 raw f0 00 20 76 01 f7
+at 13.1 raw f0 f7
+at 13.2 raw f7 f7 f7 80 90 7f 0a
+at 13.3 rawble ff ff ff ff
+at 13.4 rawble 80
+at 13.5 rawble 80 80 f0 00 20
+at 13.6 rawble 00
+at 13.7 rawble 80 80 f7
+at 13.8 raw f8 f8 fe fe
+at 13.9 raw f0 00 20 76 01 02 00 00 05 00 00 03 00 00 f7
+# a SysEx longer than the engine's assembly buffer, then a good frame right behind it
+at 13.95 raw f0 00 20 76 01 02 7f*2500 f7
+at 13.97 raw f0 00 20 76 01 02 7f*1020 f7
+at 15 expect phase Connected
+expect bankvalid yes
+expect track 0
+expect page 0
+expect bank match
+expect playing off
+at 16 track snare
+at 17 expect track 1
+expect phase Connected

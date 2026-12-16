@@ -1,0 +1,9 @@
+# name: bank sent as stored deflate blocks (worst case size)
+# description: 342 KB of stored data, 1.9k parts, to exercise the compressed staging buffer limit.
+config fixed
+config mtu 185
+config compression stored
+config latency 0.004
+at 0 link up
+at 200 expect phase Connected
+expect bank match

@@ -1,0 +1,15 @@
+# name: edits made while the bank is on its way
+# description: the unit compressed the bank before these edits; they arrive as $02/$0E meanwhile and must end up in the replica.
+at 0 link up
+at 1.2 knob bass p1 201
+at 1.5 mute kick mute
+at 1.8 step snare 11 64
+at 2.1 clearstep kick 4
+at 2.7 knob lead p2 17
+at 14 expect phase Connected
+expect bank match
+expect banksound bass p1 201
+expect mute kick mute
+expect step snare 11 note 64
+expect step kick 4 notes 0
+expect sound lead p2 17

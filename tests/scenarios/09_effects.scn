@@ -1,0 +1,15 @@
+# name: effects tracks
+# description: fx1 / fx2 are tracks 8 and 9; their parameters arrive as $0E like any other track.
+at 0 link up
+at 12 track fx1
+at 12.1 page 0
+at 12.3 knob fx1 p1 33
+at 12.4 knob fx2 p2 44
+at 13 track fx2
+expect track 9
+expect sound fx1 p1 33
+expect sound fx2 p2 44
+expect ui track 9
+at 14 page 2
+at 14.2 knob fx2 attack 99
+expect sound fx2 attack 99

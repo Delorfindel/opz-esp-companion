@@ -1,0 +1,10 @@
+# name: project switch
+# description: $07 names another project; the bank belongs to the old one, so the replica refetches ($08).
+at 0 link up
+at 12 project 3
+at 20 expect phase Connected
+expect project 3
+expect bankaddress 48
+expect bank match
+expect stat banksReceived >= 2
+expect stat bankRequests >= 1

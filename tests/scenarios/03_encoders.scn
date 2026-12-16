@@ -1,0 +1,22 @@
+# name: encoder changes
+# description: $0E carries a track's 18 sound bytes; the replica keeps them and writes them into its bank.
+# NOTE: whether a stock OP-Z sends $0E on a knob turn is disputed upstream (docs/virtual-opz.md).
+at 0 link up
+at 12 track bass
+at 12.2 knob bass p1 200
+expect sound bass p1 200
+expect banksound bass p1 200
+expect ui track 4
+at 13 knob bass filter 77
+at 13.1 knob bass p2 3
+expect sound bass filter 77
+expect sound bass p2 3
+expect sound bass p1 200
+at 14 knob lead p1 10
+expect sound lead p1 10
+expect sound bass p1 200
+at 15 knob kick level 255
+expect sound kick level 255
+at 16 knob bass p1 0
+expect sound bass p1 0
+expect bank match

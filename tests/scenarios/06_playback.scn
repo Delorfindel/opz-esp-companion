@@ -1,0 +1,16 @@
+# name: play/stop and playhead progression
+# description: $03 playing bit + $05 at start and each pattern wrap; the replica counts between them.
+config tempo 120
+at 0 link up
+at 12 mark
+at 12.1 play
+at 12.6 expect playing on
+at 13 expect moved
+at 13.5 expect follows 1
+at 15.1 expect follows 1
+at 17.3 expect follows 1
+at 19.9 expect follows 1
+at 20 stop
+at 20.5 expect playing off
+at 20.6 mark
+at 21 expect idle

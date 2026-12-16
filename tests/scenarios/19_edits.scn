@@ -1,0 +1,22 @@
+# name: live edits applied in place
+# description: $02 type 0 writes and type 5 clears are applied to the replica bank without a refetch.
+at 0 link up
+at 12 step kick 1 36 100
+at 12.2 step kick 1 38 100 1
+expect step kick 1 notes 2
+at 12.4 clearstep kick 0
+at 12.6 clearstep kick 1
+at 13 expect step kick 0 notes 0
+expect step kick 1 notes 0
+expect step kick 4 note 53
+at 13.2 edits begin
+at 13.2 step bass 0 40
+at 13.2 step bass 1 41
+at 13.2 mute lead audio
+at 13.2 edits end
+at 14 expect step bass 0 note 40
+expect step bass 1 note 41
+expect mute lead audio
+expect stat banksReceived == 1
+expect stat refetches == 0
+expect bank match

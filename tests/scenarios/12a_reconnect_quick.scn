@@ -1,0 +1,16 @@
+# name: link drop and quick reconnect (session still live on the unit)
+# description: no burst comes (the unit keeps the old session), so the replica must ask for the bank with $08.
+at 0 link up
+at 12 knob bass p1 150
+at 13 link down
+at 13.2 expect ui live no
+expect bankvalid no
+expect phase Reconnecting
+at 13.5 knob bass p1 42
+at 14 link up
+at 25 expect phase Connected
+expect bankvalid yes
+expect bank match
+expect banksound bass p1 42
+expect stat banksReceived >= 2
+expect ui live yes

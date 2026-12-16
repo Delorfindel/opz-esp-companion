@@ -1,0 +1,7 @@
+# name: tempo change
+# description: the global block ($0C) carries the tempo; resent on change (assumption: real unit behaviour unknown).
+at 0 link up
+at 12 tempo 90
+at 13 expect tempo 90
+at 13.5 tempo 160
+at 14.5 expect tempo 160

@@ -1,0 +1,14 @@
+# name: note activity on track channels
+# description: notes arrive on the channel from the MIDI settings ($10); the kick is on channel 16 on the author's unit.
+at 0 link up
+at 12 note kick 53 100 0.3
+at 12.3 expect noteon kick 53
+at 12.4 note lead 70 90 0.3
+at 12.7 expect noteon lead 70
+# kick and motion share channel 16 on the author's unit: the selected track wins
+at 13 track motion
+at 13.1 note motion 40
+at 13.4 expect noteon motion 40
+at 14 track kick
+at 14.1 note motion 41
+at 14.4 expect noteon kick 41

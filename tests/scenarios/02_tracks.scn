@@ -1,0 +1,16 @@
+# name: track switching
+# description: $03 selects the track; octave is a signed byte; all 16 tracks are reachable.
+at 0 link up
+at 12 track 4
+expect track 4
+expect ui track 4
+at 13 track lead
+expect track 5
+at 14 track fx1 -1
+expect track 8
+expect octave -1
+at 15 track 15
+expect track 15
+at 16 track 0
+expect track 0
+expect octave 0

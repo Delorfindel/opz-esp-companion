@@ -1,0 +1,270 @@
+# OP-Z Embedded Companion
+
+**A small screen for your Teenage Engineering OP-Z that you can build yourself.** It connects over Bluetooth and shows
+what the OP-Z is doing: the current track, its sounds, the mixer, the steps, the project and the tempo. You need no
+phone and no computer once it is built.
+
+![Companion screens](docs/images/screens.png)
+
+*Pictures from the simulator. The real 1.9" screen shows the same layout.*
+
+## Can I build it?
+
+If you can solder eight wires, yes.
+
+- **No programming.** The firmware is ready to download and installs from a web page.
+- **Nothing changes on your OP-Z.** It keeps its stock firmware, and the simplest version never opens or touches it.
+
+![How it works: the OP-Z sends its state over Bluetooth to a small board, which draws it on the screen](docs/images/overview.png)
+
+The companion is a display, not a controller: you keep playing and editing on the OP-Z.
+
+**How finished is it?** It is a working prototype. It was confirmed with a real OP-Z, but long sessions and some rarer
+screens still need testing ([detailed status](docs/PROGRESS.md)).
+
+## Shopping list
+
+| You need | What to look for |
+|---|---|
+| **Board** | [Seeed Studio XIAO ESP32-C6](https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/). Buy it without pins soldered on if you want a thin build |
+| **Screen** | A 1.9" IPS screen on a blue board, **ST7789**, 170 × 320, with 8 pins named `GND VCC SCL SDA RES DC CS BLK`. Many shops sell it; it is the same as the [LCDWIKI MSP1901](https://www.lcdwiki.com/1.9inch_IPS_Module) |
+| **USB-C cable** | A data cable, not a charge-only one |
+| **Power** | A phone charger or a power bank to start with. [Other choices](#step-4-choose-how-to-power-it) come later |
+| **And** | 8 short wires and a soldering iron with a fine tip |
+
+Take the **C6**: the ready-made files only work on this board.
+
+## Step 1: install the firmware
+
+Do it before you solder, to check that the board works.
+
+1. Download `opz-companion-xiao-esp32c6-full.bin` from the
+   [latest release](https://github.com/Delorfindel/opz-esp-companion/releases/latest).
+2. Open the [web installer](https://espressif.github.io/esptool-js/) in **Chrome or Edge** on a computer. Safari does
+   not work.
+3. Plug the XIAO into the computer. Click **Connect** and pick the board in the list. It is often called
+   *USB JTAG/serial debug unit*.
+4. In **Flash Address**, type `0x0`. Choose the file you downloaded, then click **Program**.
+5. When it is done, unplug the board and plug it back in.
+
+**The board is not in the list?** Unplug it, hold its small BOOT button, and plug it back in while you hold the button.
+Try another cable too.
+
+**To update later,** do the same with `opz-companion-xiao-esp32c6-update.bin` and the address `0x20000`. Your companion
+will remember your OP-Z. The *full* file makes it forget the pairing. Both replace the firmware that was on the board.
+
+## Step 2: connect the screen
+
+Unplug the board, then solder these eight wires.
+
+![Wiring diagram: eight wires between the screen and the XIAO](docs/images/wiring.png)
+
+| Screen | XIAO |
+|---|---|
+| GND | GND |
+| VCC | **3V3**, not 5V |
+| SCL | D8 |
+| SDA | D10 |
+| RES | D2 |
+| DC | D9 |
+| CS | D1 |
+| BLK | D0 |
+
+Check that VCC goes to **3V3** and that no solder joins two pads, then plug in the USB cable. The screen shows
+`SEARCHING`. If it stays black, see [If something goes wrong](#if-something-goes-wrong).
+
+## Step 3: pair it with your OP-Z
+
+1. Close the OP-Z app on your phone, tablet and computer. The OP-Z talks to one device at a time.
+2. Turn on the OP-Z with Bluetooth enabled, then power the companion. The screen shows `SEARCHING`.
+3. If nothing happens after a few seconds, press the pairing button on the back of the OP-Z once.
+4. The screen shows `SYNCING` while it receives your project, then the current track.
+
+The companion remembers your OP-Z and looks for it each time it starts.
+
+## Step 4: choose how to power it
+
+Start with **version B**, a charger or a power bank. Go further when everything works.
+
+![Four ways to power the companion](docs/images/power.png)
+
+| Version | Power comes from | Good for | Status |
+|---|---|---|---|
+| [A. One cable to the OP-Z](#a-one-cable-to-the-op-z) | The OP-Z, over USB-C | One cable, no battery | Works, limited to 100 mA |
+| [**B. Charger or power bank**](#b-charger-or-power-bank) | Any USB-C power | **Your first build** | Works |
+| [C. Its own battery](#c-its-own-battery) | A 3.7 V LiPo | Wireless use | Not tested |
+| [D. Inside the OP-Z bay](#d-inside-the-op-z-bay) | The OP-Z battery, through the module contacts | A built-in look | Works, for experienced makers |
+
+The music data always travels over Bluetooth, even in version A. The USB port of the XIAO only brings power and
+installs the firmware.
+
+> [!WARNING]
+> **Use one power source at a time.** Never plug USB into the XIAO while its battery pads are connected to the OP-Z.
+> The XIAO has its own battery charger, which would push current into the OP-Z and its battery.
+
+### A. One cable to the OP-Z
+
+Connect the XIAO to the OP-Z with a USB-C to USB-C cable.
+
+The OP-Z [gives only a little power](https://teenage.engineering/guides/op-z/usb), 100 mA at most. The light of the
+screen alone takes about 43 mA at full brightness, and Bluetooth adds short peaks. It works, but if your companion
+restarts, lower the brightness ([how to change it](#for-developers)). This version also drains the OP-Z battery and
+takes its only USB port.
+
+### B. Charger or power bank
+
+Plug the XIAO into any 5 V USB source: a phone charger, a power bank or a computer. It was tested with a USB-C
+charger. Some power banks turn off when the load is this small.
+
+### C. Its own battery
+
+Solder a 3.7 V LiPo battery **with built-in protection** to the two pads under the XIAO, with a switch on the red wire.
+
+![Battery wiring: plus goes through a switch to BAT+, minus goes to BAT−](docs/images/battery.png)
+
+- BAT− is on the D8 side, and BAT+ is on the D5 side.
+- **Check plus and minus twice.** Swapped wires can destroy the board.
+- The XIAO charges the battery from its USB-C port, with the switch on.
+- The switch turns the companion off: the board has none. The screen does not show the battery level.
+
+### D. Inside the OP-Z bay
+
+The OP-Z has a small bay for expansion modules, with gold contacts. Some of them carry its battery voltage, which can
+feed the companion.
+
+> [!CAUTION]
+> **You modify your OP-Z at your own risk.** A short circuit on a lithium battery can start a fire. Build version B
+> first, and skip this one if you are not used to fine soldering.
+
+![Bay wiring: contact 8 through a switch to BAT+, contact 6 to BAT−, contact 9 joined to contact 5](docs/images/bay.png)
+
+| OP-Z contact | Connect to |
+|---|---|
+| 7 or 8 (battery +, VBAT) | XIAO BAT+, through a switch |
+| 5 or 6 (battery −, GND) | XIAO BAT− |
+| 9 (LOCK) | GND, contact 5 or 6. Without it, the OP-Z gives no power |
+
+The numbers come from [neoqix's pinout](https://github.com/neoqix/OPZ-module-interface). There are two ways to reach
+the contacts:
+
+- **Pogo pins**, small spring contacts that press on the bay. Nothing is soldered to the OP-Z. You need to make your own
+  holder: there is no ready-made part here yet.
+- **Solder** three wires to the contacts. Remove the OP-Z battery first, work fast, and check that no solder joins 5 and
+  7. Too much heat can lift the contacts for good.
+
+Open the switch before you plug USB into the XIAO. Leave the other contacts alone: they use 1.8 V signals. Two things
+are not documented: how much current the bay can give, and whether it turns off with the OP-Z.
+
+## If something goes wrong
+
+| What you see | What to try |
+|---|---|
+| The screen stays black | Check three wires first: VCC on 3V3, BLK on D0, RES on D2 |
+| It stays on `SEARCHING` | Close the OP-Z app everywhere, then press the pairing button of the OP-Z once |
+| It restarts when the screen lights up | The power source is too weak. Try version B |
+| The picture is upside down | Turn the screen around, or [change the setting](#for-developers) |
+| Red and blue are swapped | Your screen is a variant. [Change the setting](#for-developers) |
+| The web installer does not find the board | Use Chrome or Edge and a data cable, then try the BOOT button as in [step 1](#step-1-install-the-firmware) |
+
+Still stuck? [Open an issue](https://github.com/Delorfindel/opz-esp-companion/issues) with a photo of your wiring and
+what the screen shows.
+
+## For developers
+
+You do not need this part to build a companion. It covers the command line, the settings and the code.
+
+<details>
+<summary><b>Install from the command line</b></summary>
+
+```sh
+python3 -m pip install esptool
+python3 -m esptool --chip esp32c6 -p PORT write_flash 0x0 opz-companion-xiao-esp32c6-full.bin
+```
+
+`PORT` looks like `/dev/cu.usbmodem1101` on macOS, `/dev/ttyACM0` on Linux and `COM3` on Windows.
+
+| File | Address | Use |
+|---|---|---|
+| `opz-companion-xiao-esp32c6-full.bin` | `0x0` | First install. Erases the stored pairing |
+| `opz-companion-xiao-esp32c6-update.bin` | `0x20000` | Update. Keeps the stored pairing |
+
+</details>
+
+<details>
+<summary><b>Build from source and change the settings</b></summary>
+
+A Mac is the tested build machine. You need the Xcode Command Line Tools and [Homebrew](https://brew.sh):
+
+```sh
+git clone https://github.com/Delorfindel/opz-esp-companion.git
+cd opz-esp-companion
+make bootstrap                 # once: build tools and ESP-IDF v5.5.6
+make flash-c6 PORT=/dev/cu.usbmodemXXXX
+make monitor-c6 PORT=/dev/cu.usbmodemXXXX   # logs
+```
+
+| To change | Where |
+|---|---|
+| Brightness | `make menuconfig-c6`, *OP-Z Companion*, `OPZ_BRIGHTNESS` |
+| Picture rotated by 180° | `make menuconfig-c6`, *OP-Z Companion*, *Rotate the picture by 180 degrees* |
+| Red and blue swapped | `BOARD_LCD_BGR` set to 1 in `firmware/components/board/include/board_config.h` |
+| Other pads | The pin constants in the same `board_config.h` |
+
+Run `make flash-c6` again after a change. See [development](docs/development.md#firmware) for the other commands.
+
+</details>
+
+<details>
+<summary><b>Pin numbers and other boards</b></summary>
+
+| Screen | XIAO ESP32-C6 pad | GPIO |
+|---|---|---|
+| SCL | D8 | 19 |
+| SDA | D10 | 18 |
+| RES | D2 | 2 |
+| DC | D9 | 20 |
+| CS | D1 | 1 |
+| BLK | D0 | 0 |
+
+The screen uses 4-wire SPI at 3.3 V. The XIAO ESP32-C6 has 4 MB of flash, and no USB host or MIDI mode: its USB port can
+only power, flash and log.
+
+The XIAO ESP32-S3 and the Waveshare ESP32-S3-AMOLED-1.91 also build, but have not been tried on hardware. Their wiring is
+different: see [boards and wiring](docs/hardware.md).
+
+</details>
+
+<details>
+<summary><b>Try it without hardware</b></summary>
+
+The simulator runs the same code on macOS with a virtual OP-Z, or with a real one over USB:
+
+```sh
+make bootstrap
+make run-simulator
+```
+
+Keys, USB mode, tests and repository layout are in [docs/development.md](docs/development.md).
+
+</details>
+
+<details>
+<summary><b>What it sends to the OP-Z</b></summary>
+
+The companion only listens: every musical edit happens on the OP-Z. It sends four StateSync messages, used to join the
+session, request and acknowledge the project, and read the MIDI settings ([protocol](docs/protocol.md)).
+
+</details>
+
+**Documentation:** [Boards and wiring](docs/hardware.md) · [Bluetooth](docs/ble.md) ·
+[Architecture](docs/ARCHITECTURE.md) · [Protocol](docs/protocol.md) · [Screens](docs/ui.md) ·
+[Development](docs/development.md) · [Testing](docs/testing.md) · [Status](docs/PROGRESS.md)
+
+## Credits and licence
+
+The protocol work builds on [Galax-z](https://github.com/Luisga521/Galax-z) and
+[OP-FREE](https://github.com/mutlisensor/op-free). See [all sources and notices](docs/UPSTREAM.md).
+
+[MIT licence](LICENSE), except the OP-Z track and step icons, which are © Teenage Engineering
+([notice](third_party/licenses/OP-Z-app-icons.txt)). This project is not affiliated with or endorsed by Teenage
+Engineering.

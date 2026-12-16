@@ -1,0 +1,13 @@
+# name: lost $02 edit leads to a refetch
+# description: a gap in the u16 timestamps means a record was lost; the replica asks for the bank again.
+at 0 link up
+at 12 step kick 2 40 90
+at 13 expect step kick 2 note 40
+expect stat refetches == 0
+at 13.5 loseedit
+at 14 step kick 6 41 90
+at 18 expect stat bankRequests >= 1
+expect step kick 6 note 41
+expect step kick 2 note 40
+expect bank match
+expect phase Connected

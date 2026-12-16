@@ -1,0 +1,12 @@
+# name: bank transfer stalls on a lost ack
+# description: the unit never times out a transfer; the replica must ask again with $08 after about a second.
+at 0 link up
+at 0 ackstall on
+at 3 expect phase Synchronizing
+at 3 expect bankvalid no
+at 4 ackstall off
+# the replica gives up after 3 $08 and retries 10 s later (core/src/companion.cpp kRequestRetry)
+at 32 expect phase Connected
+expect bank match
+expect stat bankRequests >= 1
+expect device bankstarts >= 2

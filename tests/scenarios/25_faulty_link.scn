@@ -1,0 +1,17 @@
+# name: faulty link for a while, then a clean barrier
+# description: 1% packet faults (drop/corrupt/duplicate/delay) while the user works; afterwards a type-2 edit
+# forces a refetch, since a lost $0E or $02 tail cannot be detected by the protocol itself.
+config fixed
+config mtu 23
+config seed 5
+at 0 link up
+at 12 fault all 0.01
+at 13 track bass
+at 13.5 burst knob bass p1 0 255 100 0.02
+at 16 play
+at 20 stop
+at 20.5 mute kick mute
+at 21 fault off
+at 22 replace 0
+at 40 expect phase Connected
+expect bank match

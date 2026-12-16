@@ -1,0 +1,10 @@
+# name: replaced pattern leads to a refetch
+# description: $02 type 2 (pattern copied/cleared/loaded) carries no data; the replica fetches the bank again.
+at 0 link up
+at 12 replace 4
+at 18 expect stat bankRequests >= 1
+expect stat banksReceived >= 2
+expect bank match
+expect phase Connected
+at 19 replace 0
+at 30 expect bank match

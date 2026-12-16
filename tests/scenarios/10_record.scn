@@ -1,0 +1,17 @@
+# name: recording on/off
+# description: $06 byte 2 bit 7.
+at 0 link up
+at 12 rec on
+expect rec on
+expect ui recording yes
+at 13 rec off
+expect rec off
+expect ui recording no
+at 14 rec on
+at 14.5 play
+at 15.5 expect rec on
+expect playing on
+at 16 stop
+at 16.2 rec off
+expect playing off
+expect rec off

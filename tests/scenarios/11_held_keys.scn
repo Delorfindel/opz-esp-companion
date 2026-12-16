@@ -1,0 +1,40 @@
+# name: held keys for UI routing
+# description: mixer / project / tempo / track / screen keys and a held step arrive in $06 and are routed to screens.
+# A held step opens Step only after 0.6 s and closes on release.
+at 0 link up
+at 12 track bass
+at 12.5 hold mixer on
+expect key mixer on
+expect ui key mixer yes
+expect ui screen Mixer
+at 13 hold mixer off
+expect key mixer off
+at 14 hold project on
+expect key project on
+expect ui screen Project
+at 15 hold project off
+at 16 hold tempo on
+expect key tempo on
+expect ui screen Tempo
+at 17 hold tempo off
+at 18 hold screen on
+expect key screen on
+expect ui screen Tracks
+at 19 hold screen off
+at 20 holdstep 4
+expect heldstep 4
+at 20.3 expect ui screen Instrument
+at 20.8 expect ui screen Step
+at 21.8 holdstep none
+expect heldstep none
+expect ui screen Instrument
+at 22.2 hold track on
+expect key track on
+expect ui screen Instrument
+at 23 hold track off
+at 24 hold mixer on
+at 24.1 hold project on
+expect ui screen Mixer
+at 25 hold mixer off
+at 25.1 hold project off
+at 28 expect ui screen Instrument

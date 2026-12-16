@@ -1,0 +1,16 @@
+# name: SysEx fragmented at MTU 23 with random packet sizes
+# description: every SysEx is cut into 20-byte (and smaller) BLE-MIDI packets; mixed fixed-Huffman and stored deflate blocks.
+config fixed
+config mtu 23
+config randommtu
+config compression mixed
+at 0 link up
+at 25 expect phase Connected
+expect bank match
+at 26 knob lead p1 77
+at 26.2 mute kick mute
+at 26.4 step snare 9 61
+at 28 expect sound lead p1 77
+expect mute kick mute
+expect step snare 9 note 61
+expect bank match

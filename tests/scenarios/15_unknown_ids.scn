@@ -1,0 +1,17 @@
+# name: unknown message ids
+# description: ids the engine does not know (and the opening burst's $11 $14 $04) must not disturb the session.
+at 0 link up
+at 12 expect phase Connected
+at 12.1 frame 0x20 01 02 03
+at 12.2 frame 0x30
+at 12.3 frame 0x7e ff ff ff ff ff ff ff ff ff ff
+at 12.4 frame 0x70 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 11 12 13 14
+at 12.5 frame 0x71 01 02 03 04 05 06 07 08
+at 12.6 frame 0x13 00 00 00 00
+at 12.7 frame 0x1b 00 00 00 00
+at 14 expect phase Connected
+expect stat unknownFrames >= 3
+expect bank match
+expect track 0
+at 14.5 track kick
+at 15 expect track 0

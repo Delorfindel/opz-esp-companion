@@ -1,0 +1,22 @@
+menu "OP-Z Companion"
+    choice OPZ_BOARD
+        prompt "Display board"
+        default OPZ_BOARD_XIAO_ST7789
+        config OPZ_BOARD_XIAO_ST7789
+            bool "Seeed XIAO ESP32-S3 or ESP32-C6 + 1.9in ST7789 170x320 SPI IPS"
+        config OPZ_BOARD_WAVESHARE_AMOLED_191
+            bool "Waveshare ESP32-S3-AMOLED-1.91 (RM67162 536x240 QSPI)"
+            depends on IDF_TARGET_ESP32S3
+    endchoice
+    config OPZ_LCD_FLIP
+        bool "Rotate the picture by 180 degrees"
+        depends on OPZ_BOARD_XIAO_ST7789
+        default n
+    config OPZ_DIAGNOSTICS
+        bool "Collect diagnostics (frame/flush timing, heap, BLE) and log them periodically"
+        default n
+    config OPZ_BRIGHTNESS
+        int "Display brightness (0-255)"
+        range 1 255
+        default 160
+endmenu

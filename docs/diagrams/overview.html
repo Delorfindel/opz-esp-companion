@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the companion works</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body { margin: 0; padding: 24px; background: #f7f8fc; }
+.diagram-container { width: 100%; overflow-x: auto; }
+svg { width: 960px; min-width: 960px; display: block; }
+</style>
+</head>
+<body>
+<div class="diagram-container">
+<svg viewBox="0 0 960 324" role="img" aria-labelledby="overview-title overview-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="overview-title">How the companion works</title>
+<desc id="overview-desc">The OP-Z sends its state over Bluetooth to a small XIAO board, which draws it on a screen connected with eight wires and takes its power from USB-C.</desc>
+<rect x="0" y="0" width="960" height="324" rx="12" fill="#f7f8fc"/>
+<path d="M316,116 H428" fill="none" stroke="#3f6bff" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2,8"/>
+<text x="370" y="98" font-family="'Geist', system-ui, sans-serif" font-size="14" font-weight="600" fill="#3f6bff" text-anchor="middle">Bluetooth</text>
+<path d="M532,81 H672" fill="none" stroke="#141828" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M532,91 H672" fill="none" stroke="#e0384f" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M532,101 H672" fill="none" stroke="#d39a00" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M532,111 H672" fill="none" stroke="#3f6bff" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M532,121 H672" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M532,131 H672" fill="none" stroke="#00a26b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M532,141 H672" fill="none" stroke="#7b88a6" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M532,151 H672" fill="none" stroke="#f0692c" stroke-width="2.5" stroke-linecap="round"/>
+<text x="606" y="64" font-family="'Geist', system-ui, sans-serif" font-size="14" font-weight="600" fill="#141828" text-anchor="middle">8 wires</text>
+<path d="M484,252 V180" fill="none" stroke="#425078" stroke-width="5" stroke-linecap="round"/>
+<rect x="64" y="72" width="240" height="88" rx="10" fill="#e4e8f2" stroke="#aab3c9" stroke-width="1.2"/><circle cx="88" cy="96" r="8" fill="#00a26b"/><circle cx="112" cy="96" r="8" fill="#3f6bff"/><circle cx="136" cy="96" r="8" fill="#d39a00"/><circle cx="160" cy="96" r="8" fill="#f0692c"/><text x="288" y="101" font-family="'Geist', system-ui, sans-serif" font-size="14" font-weight="600" fill="#425078" text-anchor="end">OP-Z</text><rect x="80.0" y="116" width="17.2" height="14" rx="3" fill="#b9c1d4"/><rect x="101.2" y="116" width="17.2" height="14" rx="3" fill="#b9c1d4"/><rect x="122.4" y="116" width="17.2" height="14" rx="3" fill="#b9c1d4"/><rect x="143.6" y="116" width="17.2" height="14" rx="3" fill="#b9c1d4"/><rect x="164.8" y="116" width="17.2" height="14" rx="3" fill="#b9c1d4"/><rect x="186.0" y="116" width="17.2" height="14" rx="3" fill="#b9c1d4"/><rect x="207.2" y="116" width="17.2" height="14" rx="3" fill="#b9c1d4"/><rect x="228.4" y="116" width="17.2" height="14" rx="3" fill="#b9c1d4"/><rect x="249.6" y="116" width="17.2" height="14" rx="3" fill="#b9c1d4"/><rect x="270.8" y="116" width="17.2" height="14" rx="3" fill="#b9c1d4"/><rect x="80.0" y="134" width="17.2" height="14" rx="3" fill="#9aa5bf"/><rect x="101.2" y="134" width="17.2" height="14" rx="3" fill="#9aa5bf"/><rect x="122.4" y="134" width="17.2" height="14" rx="3" fill="#9aa5bf"/><rect x="143.6" y="134" width="17.2" height="14" rx="3" fill="#9aa5bf"/><rect x="164.8" y="134" width="17.2" height="14" rx="3" fill="#9aa5bf"/><rect x="186.0" y="134" width="17.2" height="14" rx="3" fill="#9aa5bf"/><rect x="207.2" y="134" width="17.2" height="14" rx="3" fill="#9aa5bf"/><rect x="228.4" y="134" width="17.2" height="14" rx="3" fill="#9aa5bf"/><rect x="249.6" y="134" width="17.2" height="14" rx="3" fill="#9aa5bf"/><rect x="270.8" y="134" width="17.2" height="14" rx="3" fill="#9aa5bf"/>
+<rect x="436" y="56" width="96" height="120" rx="8" fill="#1c2236"/>
+<rect x="464" y="148" width="40" height="36" rx="5" fill="#c9cfde"/>
+<rect x="460" y="80" width="48" height="52" rx="4" fill="#aab3c9"/>
+<rect x="672" y="56" width="224" height="120" rx="8" fill="#2f5fb3"/><rect x="698" y="66" width="188" height="100" rx="3" fill="#05070d"/><circle cx="685" cy="72.0" r="3" fill="#e3b84a"/><circle cx="685" cy="84.57142857142857" r="3" fill="#e3b84a"/><circle cx="685" cy="97.14285714285714" r="3" fill="#e3b84a"/><circle cx="685" cy="109.71428571428572" r="3" fill="#e3b84a"/><circle cx="685" cy="122.28571428571428" r="3" fill="#e3b84a"/><circle cx="685" cy="134.85714285714286" r="3" fill="#e3b84a"/><circle cx="685" cy="147.42857142857144" r="3" fill="#e3b84a"/><circle cx="685" cy="160.0" r="3" fill="#e3b84a"/><text x="710" y="90" font-family="'Geist', system-ui, sans-serif" font-size="13" font-weight="500" fill="#00ed95" text-anchor="start">ENVELOPE</text><path d="M710,148 C718,148 720,104 730,104 S738,124 750,124 H766 C776,124 776,148 794,148" fill="none" stroke="#698eff" stroke-width="1.8" stroke-linecap="round"/><rect x="808" y="102" width="54" height="3" rx="1.5" fill="#202640"/><rect x="808" y="102" width="34" height="3" rx="1.5" fill="#00ed95"/><rect x="808" y="116" width="54" height="3" rx="1.5" fill="#202640"/><rect x="808" y="116" width="46" height="3" rx="1.5" fill="#698eff"/><rect x="808" y="130" width="54" height="3" rx="1.5" fill="#202640"/><rect x="808" y="130" width="26" height="3" rx="1.5" fill="#ffd21f"/><rect x="808" y="144" width="54" height="3" rx="1.5" fill="#202640"/><rect x="808" y="144" width="50" height="3" rx="1.5" fill="#ff6238"/>
+<circle cx="443" cy="70" r="3.5" fill="#e3b84a"/>
+<circle cx="443" cy="84" r="3.5" fill="#e3b84a"/>
+<circle cx="443" cy="98" r="3.5" fill="#e3b84a"/>
+<circle cx="443" cy="112" r="3.5" fill="#e3b84a"/>
+<circle cx="443" cy="126" r="3.5" fill="#e3b84a"/>
+<circle cx="443" cy="140" r="3.5" fill="#e3b84a"/>
+<circle cx="443" cy="154" r="3.5" fill="#e3b84a"/>
+<circle cx="525" cy="70" r="3.5" fill="#e3b84a"/>
+<circle cx="525" cy="84" r="3.5" fill="#e3b84a"/>
+<circle cx="525" cy="98" r="3.5" fill="#e3b84a"/>
+<circle cx="525" cy="112" r="3.5" fill="#e3b84a"/>
+<circle cx="525" cy="126" r="3.5" fill="#e3b84a"/>
+<circle cx="525" cy="140" r="3.5" fill="#e3b84a"/>
+<circle cx="525" cy="154" r="3.5" fill="#e3b84a"/>
+<rect x="404" y="252" width="160" height="44" rx="8" fill="#ffffff" stroke="#aab3c9" stroke-width="1.2"/>
+<text x="484" y="279" font-family="'Geist', system-ui, sans-serif" font-size="14" font-weight="600" fill="#141828" text-anchor="middle">USB-C power</text>
+<text x="184" y="36" font-family="'Geist Mono', ui-monospace, monospace" font-size="11" font-weight="500" fill="#66728f" text-anchor="middle" letter-spacing="0.12em">YOUR OP-Z</text>
+<text x="484" y="36" font-family="'Geist Mono', ui-monospace, monospace" font-size="11" font-weight="500" fill="#66728f" text-anchor="middle" letter-spacing="0.12em">THE BRAIN</text>
+<text x="784" y="36" font-family="'Geist Mono', ui-monospace, monospace" font-size="11" font-weight="500" fill="#66728f" text-anchor="middle" letter-spacing="0.12em">THE SCREEN</text>
+<text x="184" y="192" font-family="'Geist', system-ui, sans-serif" font-size="14" font-weight="500" fill="#425078" text-anchor="middle">Plays as usual.</text>
+<text x="184" y="212" font-family="'Geist', system-ui, sans-serif" font-size="14" font-weight="500" fill="#425078" text-anchor="middle">Nothing to install on it.</text>
+<text x="784" y="204" font-family="'Geist', system-ui, sans-serif" font-size="14" font-weight="500" fill="#425078" text-anchor="middle">Shows the track, the sounds,</text>
+<text x="784" y="224" font-family="'Geist', system-ui, sans-serif" font-size="14" font-weight="500" fill="#425078" text-anchor="middle">the mixer and the tempo.</text>
+<text x="580" y="270" font-family="'Geist', system-ui, sans-serif" font-size="13" font-weight="500" fill="#425078" text-anchor="start">Phone charger,</text>
+<text x="580" y="288" font-family="'Geist', system-ui, sans-serif" font-size="13" font-weight="500" fill="#425078" text-anchor="start">power bank or computer</text>
+</svg>
+</div>
+</body>
+</html>

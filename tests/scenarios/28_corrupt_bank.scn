@@ -1,0 +1,8 @@
+# name: corrupted bank stream
+# description: a byte of the first compressed bank is flipped; the Adler-32 check must reject it and the replica asks again.
+at 0 corruptbank 1
+at 0 link up
+at 30 expect phase Connected
+expect bank match
+expect stat bankRequests >= 1
+expect stat banksReceived == 1

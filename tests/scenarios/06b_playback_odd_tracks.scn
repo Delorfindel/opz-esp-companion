@@ -1,0 +1,14 @@
+# name: playhead with a 12-step track and a half-speed track
+# description: pattern 1 has a 12-step perc track and the bass at step length 2; the OS wraps tracks independently.
+config tempo 140
+at 0 link up
+at 12 pattern 1
+at 12.5 play
+at 14 expect follows 1
+at 17 expect follows 1
+at 21.3 expect follows 1
+at 25.7 expect follows 1
+at 26 tempo 90
+at 30 expect follows 2
+at 34.2 expect follows 2
+at 35 stop

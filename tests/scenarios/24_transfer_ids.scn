@@ -1,0 +1,9 @@
+# name: transfer id varies between restarts
+# description: the receiver must match the transfer id of the bank in flight, not assume 0.
+config transfer 77
+config bumptransfer
+at 0 link up
+at 12 replace 2
+at 20 replace 5
+at 28 expect bank match
+expect stat banksReceived >= 3

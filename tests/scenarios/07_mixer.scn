@@ -1,0 +1,11 @@
+# name: mixer changes
+# description: $12 carries 16 track gains (255 = full).
+at 0 link up
+at 12 mixer kick 128
+expect level kick 128
+at 12.5 mixer snare 0
+at 13 mixer motion 17
+expect level snare 0
+expect level motion 17
+expect level kick 128
+expect level lead 255

@@ -1,0 +1,16 @@
+# name: pattern switching inside the project
+# description: $07 byte 17 names the active pattern; the bank already holds all 16, so no refetch is needed.
+# $07 timing on a real unit is an assumption.
+at 0 link up
+at 12 pattern 2
+expect pattern 2
+expect project 0
+expect step kick 0 note 55
+expect stat banksReceived == 1
+at 13 knob bass p1 111
+expect banksound bass p1 111
+at 14 pattern 0
+expect pattern 0
+expect step kick 0 note 53
+expect banksound bass p1 100
+expect bank match

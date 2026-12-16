@@ -1,0 +1,18 @@
+# name: link drop and reconnect after the unit ended the session
+# description: >5 s without hello: the unit sends the opening burst again and a full bank.
+at 0 link up
+at 12 track lead
+at 13 link down
+at 14 expect phase Reconnecting
+expect bankvalid no
+expect ui live no
+at 14.5 pattern 3
+at 15 knob lead p2 99
+at 22 link up
+at 36 expect phase Connected
+expect bankvalid yes
+expect bank match
+expect pattern 3
+expect banksound lead p2 99
+expect track 5
+expect ui live yes

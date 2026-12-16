@@ -1,0 +1,33 @@
+# name: initial connection and full sync
+# description: link up, hello, burst ($01 $03 $07 $0C + bank parts acked one by one), inflate, bank equals the device's.
+at 0.0 link up
+at 0.1 expect phase Connecting
+at 1.0 expect phase Synchronizing
+at 1.0 expect bankvalid no
+at 1.0 expect ui live no
+at 12 expect phase Connected
+expect bankvalid yes
+expect bank match
+expect live yes
+expect tempo 124
+expect track 0
+expect playing off
+expect pattern 0
+expect project 0
+expect bankaddress 0
+expect step kick 0 note 53
+expect step kick 1 notes 0
+expect step chord 0 notes 4
+expect step snare 4 note 50
+expect mute sample audio
+expect mute tape mute
+expect mute kick off
+expect midi valid
+expect midi channel kick 15
+expect midi channel snare 1
+expect stat banksReceived == 1
+expect stat malformedFrames == 0
+expect stat unknownFrames >= 0
+expect ui rendered
+expect ui phase Connected
+expect ui live yes

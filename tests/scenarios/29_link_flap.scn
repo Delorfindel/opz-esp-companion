@@ -1,0 +1,18 @@
+# name: link flapping
+# description: the link goes up and down repeatedly, mid-hello and mid-transfer; the replica must end up synchronized.
+at 0 link up
+at 0.1 link down
+at 0.15 link up
+at 1.0 link down
+at 1.2 link up
+at 2.5 link down
+at 2.6 link up
+at 3 link down
+at 3.1 link up
+at 3.15 link down
+at 3.2 link up
+at 40 expect phase Connected
+expect bank match
+expect bankvalid yes
+at 41 track lead
+at 42 expect track 5

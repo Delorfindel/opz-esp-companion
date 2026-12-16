@@ -1,0 +1,16 @@
+# name: recorded demo bank (Galax-z demo session, recorded from OP-FREE's fake)
+# description: the virtual OP-Z serves the recorded project, recompressed by our port of OP-FREE's bankStream.
+# Facts from Galax-z StateSyncTests: tempo 124, kick note 53, chord [60 63 67 70], perc 12 steps, sample track muted.
+config bank recorded
+at 0 link up
+at 14 expect phase Connected
+expect bank match
+expect tempo 124
+expect step kick 0 note 53
+expect step chord 0 notes 4
+expect step chord 0 note 60
+expect step chord 0 note 70
+expect mute sample mute
+at 15 knob bass p1 12
+expect banksound bass p1 12
+expect bank match

@@ -1,0 +1,15 @@
+# name: rapid parameter changes
+# description: hundreds of $0E in a burst, at one instant and spread over 1 s; the last value wins and the replica stays in sync.
+# (A burst of 300 frames needs seconds of BLE airtime at MTU 23: the link model paces packets 3 ms apart.)
+at 0 link up
+at 12 track bass
+at 12.1 burst knob bass p1 0 255 300
+at 18 expect sound bass p1 255
+expect banksound bass p1 255
+at 18.5 burst knob lead filter 255 0 300 0.003
+at 26 expect sound lead filter 0
+expect phase Connected
+expect bank match
+at 26.1 burst knob kick p2 0 200 500
+at 40 expect sound kick p2 200
+expect bank match

@@ -1,0 +1,10 @@
+OP-Z track and step-component icons
+
+The icon bitmaps in ui/src/gfx/track_icons.inc are derived from sprites shipped in the
+official Teenage Engineering OP-Z application for macOS (version 1.3.1).
+
+Copyright (c) Teenage Engineering AB. All rights reserved.
+
+These icons are not covered by the MIT licence of this project. They are included for
+interoperability with the OP-Z and without permission from Teenage Engineering. Remove them
+before redistributing if you do not have that permission.

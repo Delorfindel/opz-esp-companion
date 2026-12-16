@@ -1,0 +1,10 @@
+# name: plain MIDI byte stream cut into tiny chunks
+# description: no BLE framing; the MIDI parser must reassemble SysEx from 1-3 byte chunks.
+config fixed
+config mode plain
+config plainchunk 3
+at 0 link up
+at 15 expect phase Connected
+expect bank match
+at 16 track chord
+expect track 7

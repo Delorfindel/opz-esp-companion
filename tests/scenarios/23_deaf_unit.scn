@@ -1,0 +1,9 @@
+# name: unit stops answering, then comes back
+# description: hellos go unanswered; the session on the unit expires after 5 s; the next hello opens a new one with a burst.
+at 0 link up
+at 12 deaf on
+at 18 expect ui live no
+at 19 deaf off
+at 40 expect phase Connected
+expect bank match
+expect live yes
