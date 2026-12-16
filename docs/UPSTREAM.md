@@ -37,3 +37,5 @@ The 16 track icons and 14 step-component icons in `ui/src/gfx/track_icons.inc` a
 this project's MIT licence. [Notice](../third_party/licenses/OP-Z-app-icons.txt). To regenerate, run
 `python3 tools/bake_track_icons.py --export /Applications/OP-Z.app ui/src/gfx/track_icons.inc` with
 UnityPy and Pillow.
+
+The picture of the OP-Z in `docs/images/hero.png` is (c) Teenage Engineering too, and not covered by the MIT licence.

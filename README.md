@@ -4,9 +4,9 @@
 what the OP-Z is doing: the current track, its sounds, the mixer, the steps, the project and the tempo. You need no
 phone and no computer once it is built.
 
-![Companion screens](docs/images/screens.png)
+![The OP-Z with the companion screen, and six of its pages](docs/images/hero.png)
 
-*Pictures from the simulator. The real 1.9" screen shows the same layout.*
+*Mockup. The pages are drawn by the code that runs on the real 1.9" screen.*
 
 ## Can I build it?
 
@@ -265,6 +265,6 @@ session, request and acknowledge the project, and read the MIDI settings ([proto
 The protocol work builds on [Galax-z](https://github.com/Luisga521/Galax-z) and
 [OP-FREE](https://github.com/mutlisensor/op-free). See [all sources and notices](docs/UPSTREAM.md).
 
-[MIT licence](LICENSE), except the OP-Z track and step icons, which are © Teenage Engineering
-([notice](third_party/licenses/OP-Z-app-icons.txt)). This project is not affiliated with or endorsed by Teenage
-Engineering.
+[MIT licence](LICENSE), except the OP-Z track and step icons ([notice](third_party/licenses/OP-Z-app-icons.txt)) and
+the picture of the OP-Z at the top of this page, which are © Teenage Engineering. This project is not
+affiliated with or endorsed by Teenage Engineering.

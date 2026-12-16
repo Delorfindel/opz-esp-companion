@@ -4,108 +4,103 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connect the XIAO to the OP-Z module bay</title>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
-body { margin: 0; padding: 24px; background: #f7f8fc; }
+body { margin: 0; padding: 24px; background: #e8e8e5; }
 .diagram-container { width: 100%; overflow-x: auto; }
-svg { width: 960px; min-width: 960px; display: block; }
+svg { width: 960px; min-width: 960px; display: block; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
 </style>
 </head>
 <body>
 <div class="diagram-container">
-<svg viewBox="0 0 960 504" role="img" aria-labelledby="bay-title bay-desc" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 960 576" role="img" aria-labelledby="bay-title bay-desc" xmlns="http://www.w3.org/2000/svg">
 <title id="bay-title">Connect the XIAO to the OP-Z module bay</title>
 <desc id="bay-desc">Contact 7 or 8 goes through a switch to BAT+, contact 5 or 6 goes to BAT-, and contact 9 joins contact 5 or 6. The other contacts stay free.</desc>
-<rect x="0" y="0" width="960" height="504" rx="12" fill="#f7f8fc"/>
-<rect x="56" y="92" width="424" height="180" rx="12" fill="#e4e8f2" stroke="#aab3c9" stroke-width="1.2"/>
-<text x="80" y="122" font-family="'Geist', system-ui, sans-serif" font-size="15" font-weight="600" fill="#141828" text-anchor="start">Contacts in the module bay</text>
-<path d="M196,180 V156 Q196,148 204,148 H332 Q340,148 340,156 V180" fill="none" stroke="#00a26b" stroke-width="3" stroke-linecap="round"/>
-<rect x="728" y="104" width="176" height="232" rx="12" fill="#1c2236"/>
-<rect x="784" y="90" width="64" height="40" rx="7" fill="#c9cfde"/>
-<circle cx="736" cy="144" r="6" fill="#55607f"/>
-<circle cx="896" cy="144" r="6" fill="#55607f"/>
-<text x="748" y="148" font-family="'Geist Mono', ui-monospace, monospace" font-size="10.5" font-weight="400" fill="#8d98b5" text-anchor="start">5V</text>
-<text x="884" y="148" font-family="'Geist Mono', ui-monospace, monospace" font-size="10.5" font-weight="400" fill="#8d98b5" text-anchor="end">D0</text>
-<circle cx="736" cy="172" r="6" fill="#55607f"/>
-<circle cx="896" cy="172" r="6" fill="#55607f"/>
-<text x="748" y="176" font-family="'Geist Mono', ui-monospace, monospace" font-size="10.5" font-weight="400" fill="#8d98b5" text-anchor="start">GND</text>
-<text x="884" y="176" font-family="'Geist Mono', ui-monospace, monospace" font-size="10.5" font-weight="400" fill="#8d98b5" text-anchor="end">D1</text>
-<circle cx="736" cy="200" r="6" fill="#55607f"/>
-<circle cx="896" cy="200" r="6" fill="#55607f"/>
-<text x="748" y="204" font-family="'Geist Mono', ui-monospace, monospace" font-size="10.5" font-weight="400" fill="#8d98b5" text-anchor="start">3V3</text>
-<text x="884" y="204" font-family="'Geist Mono', ui-monospace, monospace" font-size="10.5" font-weight="400" fill="#8d98b5" text-anchor="end">D2</text>
-<circle cx="736" cy="228" r="6" fill="#55607f"/>
-<circle cx="896" cy="228" r="6" fill="#55607f"/>
-<text x="748" y="232" font-family="'Geist Mono', ui-monospace, monospace" font-size="10.5" font-weight="400" fill="#8d98b5" text-anchor="start">D10</text>
-<text x="884" y="232" font-family="'Geist Mono', ui-monospace, monospace" font-size="10.5" font-weight="400" fill="#8d98b5" text-anchor="end">D3</text>
-<circle cx="736" cy="256" r="6" fill="#55607f"/>
-<circle cx="896" cy="256" r="6" fill="#55607f"/>
-<text x="748" y="260" font-family="'Geist Mono', ui-monospace, monospace" font-size="10.5" font-weight="400" fill="#8d98b5" text-anchor="start">D9</text>
-<text x="884" y="260" font-family="'Geist Mono', ui-monospace, monospace" font-size="10.5" font-weight="400" fill="#8d98b5" text-anchor="end">D4</text>
-<circle cx="736" cy="284" r="6" fill="#55607f"/>
-<circle cx="896" cy="284" r="6" fill="#55607f"/>
-<text x="748" y="288" font-family="'Geist Mono', ui-monospace, monospace" font-size="10.5" font-weight="400" fill="#8d98b5" text-anchor="start">D8</text>
-<text x="884" y="288" font-family="'Geist Mono', ui-monospace, monospace" font-size="10.5" font-weight="400" fill="#8d98b5" text-anchor="end">D5</text>
-<circle cx="736" cy="312" r="6" fill="#55607f"/>
-<circle cx="896" cy="312" r="6" fill="#55607f"/>
-<text x="748" y="316" font-family="'Geist Mono', ui-monospace, monospace" font-size="10.5" font-weight="400" fill="#8d98b5" text-anchor="start">D7</text>
-<text x="884" y="316" font-family="'Geist Mono', ui-monospace, monospace" font-size="10.5" font-weight="400" fill="#8d98b5" text-anchor="end">D6</text>
-<path d="M794,284 V333" fill="none" stroke="#8d98b5" stroke-width="6" stroke-linecap="round"/>
-<path d="M340,228 V348 Q340,356 348,356 H786 Q794,356 794,348 V284" fill="none" stroke="#141828" stroke-width="3" stroke-linecap="round"/>
-<path d="M292,228 V384 Q292,392 300,392 H552" fill="none" stroke="#e0384f" stroke-width="3" stroke-linecap="round"/>
-<path d="M648,392 H830 Q838,392 838,384 V284" fill="none" stroke="#e0384f" stroke-width="3" stroke-linecap="round"/>
-<circle cx="100" cy="180" r="15" fill="#c3cadb"/>
-<text x="100" y="185" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#66728f" text-anchor="middle">13</text>
-<circle cx="100" cy="228" r="15" fill="#c3cadb"/>
-<text x="100" y="233" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#66728f" text-anchor="middle">14</text>
-<circle cx="148" cy="180" r="15" fill="#c3cadb"/>
-<text x="148" y="185" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#66728f" text-anchor="middle">11</text>
-<circle cx="148" cy="228" r="15" fill="#c3cadb"/>
-<text x="148" y="233" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#66728f" text-anchor="middle">12</text>
-<circle cx="196" cy="180" r="15" fill="#00a26b"/>
-<text x="196" y="185" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">9</text>
-<circle cx="196" cy="228" r="15" fill="#c3cadb"/>
-<text x="196" y="233" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#66728f" text-anchor="middle">10</text>
-<circle cx="292" cy="180" r="15" fill="#e0384f"/>
-<text x="292" y="185" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">7</text>
-<circle cx="292" cy="228" r="15" fill="#e0384f"/>
-<text x="292" y="233" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">8</text>
-<circle cx="340" cy="180" r="15" fill="#141828"/>
-<text x="340" y="185" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">5</text>
-<circle cx="340" cy="228" r="15" fill="#141828"/>
-<text x="340" y="233" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">6</text>
-<circle cx="388" cy="180" r="15" fill="#c3cadb"/>
-<text x="388" y="185" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#66728f" text-anchor="middle">3</text>
-<circle cx="388" cy="228" r="15" fill="#c3cadb"/>
-<text x="388" y="233" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#66728f" text-anchor="middle">4</text>
-<circle cx="436" cy="180" r="15" fill="#c3cadb"/>
-<text x="436" y="185" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#66728f" text-anchor="middle">1</text>
-<circle cx="436" cy="228" r="15" fill="#c3cadb"/>
-<text x="436" y="233" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#66728f" text-anchor="middle">2</text>
-<circle cx="794" cy="284" r="10" fill="#e3b84a"/>
-<circle cx="838" cy="284" r="10" fill="#e3b84a"/>
-<text x="794" y="266" font-family="'Geist Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="middle">BAT−</text>
-<text x="842" y="266" font-family="'Geist Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#ff9aa8" text-anchor="middle">BAT+</text>
-<rect x="552" y="368" width="96" height="40" rx="6" fill="#ffffff" stroke="#aab3c9" stroke-width="1.2"/>
-<path d="M560,392 H576" fill="none" stroke="#e0384f" stroke-width="3" stroke-linecap="round"/>
-<path d="M624,392 H640" fill="none" stroke="#e0384f" stroke-width="3" stroke-linecap="round"/>
-<path d="M578,392 L618,378" stroke="#e0384f" stroke-width="3" stroke-linecap="round"/>
-<circle cx="576" cy="392" r="4" fill="#e0384f"/>
-<circle cx="624" cy="392" r="4" fill="#e0384f"/>
-<text x="600" y="426" font-family="'Geist', system-ui, sans-serif" font-size="14" font-weight="600" fill="#141828" text-anchor="middle">Switch</text>
-<text x="56" y="48" font-family="'Geist Mono', ui-monospace, monospace" font-size="11" font-weight="500" fill="#66728f" text-anchor="start" letter-spacing="0.12em">OP-Z, FACE DOWN</text>
-<text x="56" y="72" font-family="'Geist', system-ui, sans-serif" font-size="14" font-weight="500" fill="#425078" text-anchor="start">USB and audio plugs at the top.</text>
-<text x="904" y="48" font-family="'Geist Mono', ui-monospace, monospace" font-size="11" font-weight="500" fill="#66728f" text-anchor="end" letter-spacing="0.12em">XIAO, FACE DOWN</text>
-<text x="904" y="72" font-family="'Geist', system-ui, sans-serif" font-size="14" font-weight="500" fill="#425078" text-anchor="end">USB port at the top.</text>
-<line x1="56" y1="448" x2="904" y2="448" stroke="#d5daea"/>
-<circle cx="64" cy="474" r="7" fill="#e0384f"/>
-<text x="80" y="479" font-family="'Geist', system-ui, sans-serif" font-size="14" font-weight="500" fill="#141828" text-anchor="start">7 or 8: battery +</text>
-<circle cx="264" cy="474" r="7" fill="#141828"/>
-<text x="280" y="479" font-family="'Geist', system-ui, sans-serif" font-size="14" font-weight="500" fill="#141828" text-anchor="start">5 or 6: battery −</text>
-<circle cx="464" cy="474" r="7" fill="#00a26b"/>
-<text x="480" y="479" font-family="'Geist', system-ui, sans-serif" font-size="14" font-weight="500" fill="#141828" text-anchor="start">9: join to 5 or 6 to turn the power on</text>
-<circle cx="792" cy="474" r="7" fill="#c3cadb"/>
-<text x="808" y="479" font-family="'Geist', system-ui, sans-serif" font-size="14" font-weight="500" fill="#141828" text-anchor="start">Do not touch</text>
+<rect x="0" y="0" width="960" height="576" rx="0" fill="#e8e8e5"/>
+<text x="46" y="66" font-size="34" font-weight="300" fill="#1a1a1a" text-anchor="start">module bay</text>
+<g transform="translate(0 56)">
+<rect x="48" y="92" width="424" height="180" rx="0" fill="#58585a"/>
+<text x="68" y="122" font-size="15" font-weight="400" fill="#ffffff" text-anchor="start">contacts in the module bay</text>
+<path d="M188,180 V156 Q188,148 196,148 H324 Q332,148 332,156 V180" fill="none" stroke="#2fbf74" stroke-width="2.5" stroke-linecap="butt"/>
+<rect x="736" y="104" width="176" height="232" rx="0" fill="#1a1a1a"/>
+<rect x="792" y="90" width="64" height="40" rx="0" fill="#b9b9b6"/>
+<circle cx="744" cy="144" r="6" fill="#6f6f6f"/>
+<circle cx="904" cy="144" r="6" fill="#6f6f6f"/>
+<text x="756" y="148" font-size="11" font-weight="400" fill="#9a9a9a" text-anchor="start">5V</text>
+<text x="892" y="148" font-size="11" font-weight="400" fill="#9a9a9a" text-anchor="end">D0</text>
+<circle cx="744" cy="172" r="6" fill="#6f6f6f"/>
+<circle cx="904" cy="172" r="6" fill="#6f6f6f"/>
+<text x="756" y="176" font-size="11" font-weight="400" fill="#9a9a9a" text-anchor="start">GND</text>
+<text x="892" y="176" font-size="11" font-weight="400" fill="#9a9a9a" text-anchor="end">D1</text>
+<circle cx="744" cy="200" r="6" fill="#6f6f6f"/>
+<circle cx="904" cy="200" r="6" fill="#6f6f6f"/>
+<text x="756" y="204" font-size="11" font-weight="400" fill="#9a9a9a" text-anchor="start">3V3</text>
+<text x="892" y="204" font-size="11" font-weight="400" fill="#9a9a9a" text-anchor="end">D2</text>
+<circle cx="744" cy="228" r="6" fill="#6f6f6f"/>
+<circle cx="904" cy="228" r="6" fill="#6f6f6f"/>
+<text x="756" y="232" font-size="11" font-weight="400" fill="#9a9a9a" text-anchor="start">D10</text>
+<text x="892" y="232" font-size="11" font-weight="400" fill="#9a9a9a" text-anchor="end">D3</text>
+<circle cx="744" cy="256" r="6" fill="#6f6f6f"/>
+<circle cx="904" cy="256" r="6" fill="#6f6f6f"/>
+<text x="756" y="260" font-size="11" font-weight="400" fill="#9a9a9a" text-anchor="start">D9</text>
+<text x="892" y="260" font-size="11" font-weight="400" fill="#9a9a9a" text-anchor="end">D4</text>
+<circle cx="744" cy="284" r="6" fill="#6f6f6f"/>
+<circle cx="904" cy="284" r="6" fill="#6f6f6f"/>
+<text x="756" y="288" font-size="11" font-weight="400" fill="#9a9a9a" text-anchor="start">D8</text>
+<text x="892" y="288" font-size="11" font-weight="400" fill="#9a9a9a" text-anchor="end">D5</text>
+<circle cx="744" cy="312" r="6" fill="#6f6f6f"/>
+<circle cx="904" cy="312" r="6" fill="#6f6f6f"/>
+<text x="756" y="316" font-size="11" font-weight="400" fill="#9a9a9a" text-anchor="start">D7</text>
+<text x="892" y="316" font-size="11" font-weight="400" fill="#9a9a9a" text-anchor="end">D6</text>
+<path d="M802,284 V336" fill="none" stroke="#8a8a86" stroke-width="5" stroke-linecap="butt"/>
+<path d="M332,228 V272" fill="none" stroke="#8a8a86" stroke-width="5" stroke-linecap="butt"/>
+<path d="M332,228 V348 Q332,356 340,356 H794 Q802,356 802,348 V284" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="butt"/>
+<path d="M284,228 V384 Q284,392 292,392 H552" fill="none" stroke="#c8283a" stroke-width="2.5" stroke-linecap="butt"/>
+<path d="M648,392 H838 Q846,392 846,384 V284" fill="none" stroke="#c8283a" stroke-width="2.5" stroke-linecap="butt"/>
+<circle cx="92" cy="180" r="15" fill="#7c7c7e"/>
+<text x="92" y="185" font-size="14" font-weight="400" fill="#c9c9c9" text-anchor="middle">13</text>
+<circle cx="92" cy="228" r="15" fill="#7c7c7e"/>
+<text x="92" y="233" font-size="14" font-weight="400" fill="#c9c9c9" text-anchor="middle">14</text>
+<circle cx="140" cy="180" r="15" fill="#7c7c7e"/>
+<text x="140" y="185" font-size="14" font-weight="400" fill="#c9c9c9" text-anchor="middle">11</text>
+<circle cx="140" cy="228" r="15" fill="#7c7c7e"/>
+<text x="140" y="233" font-size="14" font-weight="400" fill="#c9c9c9" text-anchor="middle">12</text>
+<circle cx="188" cy="180" r="15" fill="#12904f"/>
+<text x="188" y="185" font-size="14" font-weight="500" fill="#ffffff" text-anchor="middle">9</text>
+<circle cx="188" cy="228" r="15" fill="#7c7c7e"/>
+<text x="188" y="233" font-size="14" font-weight="400" fill="#c9c9c9" text-anchor="middle">10</text>
+<circle cx="284" cy="180" r="15" fill="#c8283a"/>
+<text x="284" y="185" font-size="14" font-weight="500" fill="#ffffff" text-anchor="middle">7</text>
+<circle cx="284" cy="228" r="15" fill="#c8283a"/>
+<text x="284" y="233" font-size="14" font-weight="500" fill="#ffffff" text-anchor="middle">8</text>
+<circle cx="332" cy="180" r="15" fill="#1a1a1a"/>
+<text x="332" y="185" font-size="14" font-weight="500" fill="#ffffff" text-anchor="middle">5</text>
+<circle cx="332" cy="228" r="15" fill="#1a1a1a"/>
+<text x="332" y="233" font-size="14" font-weight="500" fill="#ffffff" text-anchor="middle">6</text>
+<circle cx="380" cy="180" r="15" fill="#7c7c7e"/>
+<text x="380" y="185" font-size="14" font-weight="400" fill="#c9c9c9" text-anchor="middle">3</text>
+<circle cx="380" cy="228" r="15" fill="#7c7c7e"/>
+<text x="380" y="233" font-size="14" font-weight="400" fill="#c9c9c9" text-anchor="middle">4</text>
+<circle cx="428" cy="180" r="15" fill="#7c7c7e"/>
+<text x="428" y="185" font-size="14" font-weight="400" fill="#c9c9c9" text-anchor="middle">1</text>
+<circle cx="428" cy="228" r="15" fill="#7c7c7e"/>
+<text x="428" y="233" font-size="14" font-weight="400" fill="#c9c9c9" text-anchor="middle">2</text>
+<circle cx="802" cy="284" r="10" fill="#d9a62e"/>
+<circle cx="846" cy="284" r="10" fill="#d9a62e"/>
+<text x="802" y="266" font-size="12" font-weight="500" fill="#ffffff" text-anchor="middle">BAT−</text>
+<text x="849" y="266" font-size="12" font-weight="500" fill="#ffffff" text-anchor="middle">BAT+</text>
+<rect x="552" y="372" width="96" height="40" rx="0" fill="#f4f4f2" stroke="#1a1a1a" stroke-width="1"/><path d="M552,392 h26 M622,392 h26" fill="none" stroke="#c8283a" stroke-width="2.5" stroke-linecap="butt"/><path d="M578,392 L618,380" stroke="#c8283a" stroke-width="2.5"/><circle cx="578" cy="392" r="4" fill="#c8283a"/><circle cx="622" cy="392" r="4" fill="#c8283a"/><text x="600" y="434" font-size="15" font-weight="400" fill="#1a1a1a" text-anchor="middle">switch</text>
+<text x="48" y="52" font-size="15" font-weight="400" fill="#1a1a1a" text-anchor="start">op-z, face down</text><text x="48" y="73" font-size="15" font-weight="400" fill="#6a6a66" text-anchor="start">usb and audio plugs at the top</text>
+<text x="912" y="52" font-size="15" font-weight="400" fill="#1a1a1a" text-anchor="end">xiao, face down</text><text x="912" y="73" font-size="15" font-weight="400" fill="#6a6a66" text-anchor="end">usb port at the top</text>
+<path d="M48,456 H912" stroke="#c9c9c4"/>
+<circle cx="55" cy="482" r="6" fill="#c8283a"/>
+<text x="70" y="487" font-size="15" font-weight="400" fill="#1a1a1a" text-anchor="start">7 or 8: battery +</text>
+<circle cx="247" cy="482" r="6" fill="#1a1a1a"/>
+<text x="262" y="487" font-size="15" font-weight="400" fill="#1a1a1a" text-anchor="start">5 or 6: battery −</text>
+<circle cx="439" cy="482" r="6" fill="#12904f"/>
+<text x="454" y="487" font-size="15" font-weight="400" fill="#1a1a1a" text-anchor="start">9: join to 5 or 6 to turn the power on</text>
+<circle cx="787" cy="482" r="6" fill="#7c7c7e"/>
+<text x="802" y="487" font-size="15" font-weight="400" fill="#1a1a1a" text-anchor="start">do not touch</text>
+</g>
 </svg>
 </div>
 </body>
