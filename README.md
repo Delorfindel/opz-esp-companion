@@ -6,7 +6,7 @@ phone and no computer once it is built.
 
 ![The OP-Z with the companion screen, and six of its pages](docs/images/hero.png)
 
-*Mockup. The pages are drawn by the code that runs on the real 1.9" screen.*
+![Twelve more pages: lead, snare, sample, tape, chord, perc, send, FX, arpeggio, tempo, perform and project](docs/images/screens.png)
 
 ## Can I build it?
 
