@@ -4,6 +4,8 @@
 what the OP-Z is doing: the current track, its sounds, the mixer, the steps, the project and the tempo. You need no
 phone and no computer once it is built.
 
+Read [how I made it](https://delorfindel.dev/op-z-screen-companion), with photos and a video.
+
 ![The OP-Z with the companion screen, and six of its pages](docs/images/hero.png)
 
 ![Twelve more pages: lead, snare, sample, tape, chord, perc, send, FX, arpeggio, tempo, perform and project](docs/images/screens.png)
